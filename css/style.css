@@ -1,0 +1,112 @@
+:root {
+  --cell-size: 40px;
+  --cell-color: #040035;
+  --wall-color: #252063;
+  --snake-color: #a6ff00;
+  --apple-color: #ff3333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Lexend";
+}
+
+body {
+  height: 100vh;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.96)),
+    url("../img/background.png");
+  background-size: 45px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.cell {
+  background-color: var(--cell-color);
+  width: var(--cell-size);
+  height: var(--cell-size);
+    filter: contrast(1.1);
+}
+
+.wall {
+  background-color: var(--wall-color);
+}
+
+.snake {
+  background-color: var(--snake-color);
+  background-size: cover;
+}
+
+.apple {
+  background-color: var(--apple-color);
+}
+
+.head {
+  background-image: url(../img/snakeFace.png);
+}
+
+.deadHead {
+  background-image: url(../img/deadFace.png);
+}
+
+#gridContainer {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#grid {
+  display: grid;
+  /* gap: 1px; */
+  padding: 8px;
+  grid-auto-rows: var(--cell-size);
+  border: 7px solid var(--wall-color);
+  height: fit-content;
+  width: fit-content;
+}
+
+#gameOver {
+  visibility: hidden;
+  display: none;
+  /* DISPLAY WHEN VISIBLE: FLEX */
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: absolute;
+  width: 750px;
+  height: 750px;
+  background-color: rgb(255, 54, 54);
+}
+
+#gameOverBorder {
+  visibility: hidden;
+  display: none;
+  /* DISPLAY WHEN VISIBLE: BLOCK */
+  border: 7px solid rgb(255, 54, 54);
+  position: absolute;
+  width: 780px;
+  height: 780px;
+}
+
+#gameOver h2 {
+  color: rgb(117, 0, 0);
+  font-size: 40px;
+  margin: 25px;
+}
+
+#gameOver button {
+  border-style: none;
+  border-radius: 5px;
+  width: 170px;
+  height: 50px;
+  background-color: rgb(226, 33, 33);
+  color: rgb(117, 0, 0);
+  font-size: 25px;
+  border: 3px solid rgba(117, 0, 0, 0.199);
+  margin: 25px;
+}

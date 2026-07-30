@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
+  </head>
+  <body>
+    <div id="gridContainer">
+      <div id="gameOver"> 
+        <h2> <b>GAME OVER </b> </h2> 
+        <button onclick="restart()">RESTART</button>
+      </div>
+      <div id="gameOverBorder"> </div>
+      <div id="grid">
+        <!-- 0 -->
+        <div class="0 cell wall"></div>
+        <div class="1 cell wall"></div>
+        <div class="2 cell wall"></div>
+        <div class="3 cell wall"></div>
+        <div class="4 cell wall"></div>
+        <div class="5 cell wall"></div>
+        <div class="6 cell wall"></div>
+        <div class="7 cell wall"></div>
+        <div class="8 cell wall"></div>
+        <div class="9 cell wall"></div>
+        <div class="10 cell wall"></div>
+        <div class="11 cell wall"></div>
+        <div class="12 cell wall"></div>
+        <div class="13 cell wall"></div>
+        <div class="14 cell wall"></div>
+        <div class="15 cell wall"></div>
+        <div class="16 cell wall"></div>
+        <!-- 1 -->
+        <div class="17 cell wall"></div>
+        <div class="18 cell"></div>
+        <div class="19 cell"></div>
+        <div class="20 cell"></div>
+        <div class="21 cell"></div>
+        <div class="22 cell"></div>
+        <div class="23 cell"></div>
+        <div class="24 cell"></div>
+        <div class="25 cell"></div>
+        <div class="26 cell"></div>
+        <div class="27 cell"></div>
+        <div class="28 cell"></div>
+        <div class="29 cell"></div>
+        <div class="30 cell"></div>
+        <div class="31 cell"></div>
+        <div class="32 cell"></div>
+        <div class="33 cell wall"></div>
+        <!-- 2 -->
+        <div class="34 cell wall"></div>
+        <div class="35 cell"></div>
+        <div class="36 cell"></div>
+        <div class="37 cell"></div>
+        <div class="38 cell"></div>
+        <div class="39 cell"></div>
+        <div class="40 cell"></div>
+        <div class="41 cell"></div>
+        <div class="42 cell"></div>
+        <div class="43 cell"></div>
+        <div class="44 cell"></div>
+        <div class="45 cell"></div>
+        <div class="46 cell"></div>
+        <div class="47 cell"></div>
+        <div class="48 cell"></div>
+        <div class="49 cell"></div>
+        <div class="50 cell wall"></div>
+        <!-- 3 -->
+        <div class="51 cell wall"></div>
+        <div class="52 cell"></div>
+        <div class="53 cell"></div>
+        <div class="54 cell"></div>
+        <div class="55 cell"></div>
+        <div class="56 cell"></div>
+        <div class="57 cell"></div>
+        <div class="58 cell"></div>
+        <div class="59 cell"></div>
+        <div class="60 cell"></div>
+        <div class="61 cell"></div>
+        <div class="62 cell"></div>
+        <div class="63 cell"></div>
+        <div class="64 cell"></div>
+        <div class="65 cell"></div>
+        <div class="66 cell"></div>
+        <div class="67 cell wall"></div>
+        <!-- 4 -->
+        <div class="68 cell wall"></div>
+        <div class="69 cell"></div>
+        <div class="70 cell"></div>
+        <div class="71 cell"></div>
+        <div class="72 cell"></div>
+        <div class="73 cell"></div>
+        <div class="74 cell"></div>
+        <div class="75 cell"></div>
+        <div class="76 cell"></div>
+        <div class="77 cell"></div>
+        <div class="78 cell"></div>
+        <div class="79 cell"></div>
+        <div class="80 cell"></div>
+        <div class="81 cell"></div>
+        <div class="82 cell"></div>
+        <div class="83 cell"></div>
+        <div class="84 cell wall"></div>
+        <!-- 5 -->
+        <div class="85 cell wall"></div>
+        <div class="86 cell"></div>
+        <div class="87 cell"></div>
+        <div class="88 cell"></div>
+        <div class="89 cell"></div>
+        <div class="90 cell"></div>
+        <div class="91 cell"></div>
+        <div class="92 cell"></div>
+        <div class="93 cell"></div>
+        <div class="94 cell"></div>
+        <div class="95 cell"></div>
+        <div class="96 cell"></div>
+        <div class="97 cell"></div>
+        <div class="98 cell"></div>
+        <div class="99 cell"></div>
+        <div class="100 cell"></div>
+        <div class="101 cell wall"></div>
+        <!-- 6 -->
+        <div class="102 cell wall"></div>
+        <div class="103 cell"></div>
+        <div class="104 cell"></div>
+        <div class="105 cell"></div>
+        <div class="106 cell"></div>
+        <div class="107 cell"></div>
+        <div class="108 cell"></div>
+        <div class="109 cell"></div>
+        <div class="110 cell"></div>
+        <div class="111 cell"></div>
+        <div class="112 cell"></div>
+        <div class="113 cell"></div>
+        <div class="114 cell"></div>
+        <div class="115 cell"></div>
+        <div class="116 cell"></div>
+        <div class="117 cell"></div>
+        <div class="118 cell wall"></div>
+        <!-- 7 -->
+        <div class="119 cell wall"></div>
+        <div class="120 cell"></div>
+        <div class="121 cell"></div>
+        <div class="122 cell"></div>
+        <div class="123 cell"></div>
+        <div class="124 cell"></div>
+        <div class="125 cell"></div>
+        <div class="126 cell"></div>
+        <div class="127 cell"></div>
+        <div class="128 cell"></div>
+        <div class="129 cell"></div>
+        <div class="130 cell"></div>
+        <div class="131 cell"></div>
+        <div class="132 cell"></div>
+        <div class="133 cell"></div>
+        <div class="134 cell"></div>
+        <div class="135 cell wall"></div>
+        <!-- 8 -->
+        <div class="136 cell wall"></div>
+        <div class="137 cell"></div>
+        <div class="138 cell s0 snake tail"></div>
+        <div class="139 cell s1 snake"></div>
+        <div class="140 cell s2 snake"></div>
+        <div class="141 cell s3 snake "></div>
+        <div class="142 cell s4 snake"></div>
+        <div class="143 cell s5 snake head"></div>
+        <div class="144 cell"></div>
+        <div class="145 cell"></div>
+        <div class="146 cell"></div>
+        <div class="147 cell"></div>
+        <div class="148 cell"></div>
+        <div class="149 cell"></div>
+        <div class="150 cell apple"></div>
+        <div class="151 cell"></div>
+        <div class="152 cell wall"></div>
+        <!-- 9 -->
+        <div class="153 cell wall"></div>
+        <div class="154 cell"></div>
+        <div class="155 cell"></div>
+        <div class="156 cell"></div>
+        <div class="157 cell"></div>
+        <div class="158 cell"></div>
+        <div class="159 cell"></div>
+        <div class="160 cell"></div>
+        <div class="161 cell"></div>
+        <div class="162 cell"></div>
+        <div class="163 cell"></div>
+        <div class="164 cell"></div>
+        <div class="165 cell"></div>
+        <div class="166 cell"></div>
+        <div class="167 cell"></div>
+        <div class="168 cell"></div>
+        <div class="169 cell wall"></div>
+        <!-- 10 -->
+        <div class="170 cell wall"></div>
+        <div class="171 cell"></div>
+        <div class="172 cell"></div>
+        <div class="173 cell"></div>
+        <div class="174 cell"></div>
+        <div class="175 cell"></div>
+        <div class="176 cell"></div>
+        <div class="177 cell"></div>
+        <div class="178 cell"></div>
+        <div class="179 cell"></div>
+        <div class="180 cell"></div>
+        <div class="181 cell"></div>
+        <div class="182 cell"></div>
+        <div class="183 cell"></div>
+        <div class="184 cell"></div>
+        <div class="185 cell"></div>
+        <div class="186 cell wall"></div>
+        <!-- 11 -->
+        <div class="187 cell wall"></div>
+        <div class="188 cell"></div>
+        <div class="189 cell"></div>
+        <div class="190 cell"></div>
+        <div class="191 cell"></div>
+        <div class="192 cell"></div>
+        <div class="193 cell"></div>
+        <div class="194 cell"></div>
+        <div class="195 cell"></div>
+        <div class="196 cell"></div>
+        <div class="197 cell"></div>
+        <div class="198 cell"></div>
+        <div class="199 cell"></div>
+        <div class="200 cell"></div>
+        <div class="201 cell"></div>
+        <div class="202 cell"></div>
+        <div class="203 cell wall"></div>
+        <!-- 12 -->
+        <div class="204 cell wall"></div>
+        <div class="205 cell"></div>
+        <div class="206 cell"></div>
+        <div class="207 cell"></div>
+        <div class="208 cell"></div>
+        <div class="209 cell"></div>
+        <div class="210 cell"></div>
+        <div class="211 cell"></div>
+        <div class="212 cell"></div>
+        <div class="213 cell"></div>
+        <div class="214 cell"></div>
+        <div class="215 cell"></div>
+        <div class="216 cell"></div>
+        <div class="217 cell"></div>
+        <div class="218 cell"></div>
+        <div class="219 cell"></div>
+        <div class="220 cell wall"></div>
+        <!-- 13 -->
+        <div class="221 cell wall"></div>
+        <div class="222 cell"></div>
+        <div class="223 cell"></div>
+        <div class="224 cell"></div>
+        <div class="225 cell"></div>
+        <div class="226 cell"></div>
+        <div class="227 cell"></div>
+        <div class="228 cell"></div>
+        <div class="229 cell"></div>
+        <div class="230 cell"></div>
+        <div class="231 cell"></div>
+        <div class="232 cell"></div>
+        <div class="233 cell"></div>
+        <div class="234 cell"></div>
+        <div class="235 cell"></div>
+        <div class="236 cell"></div>
+        <div class="237 cell wall"></div>
+        <!-- 14 -->
+        <div class="238 cell wall"></div>
+        <div class="239 cell"></div>
+        <div class="240 cell"></div>
+        <div class="241 cell"></div>
+        <div class="242 cell"></div>
+        <div class="243 cell"></div>
+        <div class="244 cell"></div>
+        <div class="245 cell"></div>
+        <div class="246 cell"></div>
+        <div class="247 cell"></div>
+        <div class="248 cell"></div>
+        <div class="249 cell"></div>
+        <div class="250 cell"></div>
+        <div class="251 cell"></div>
+        <div class="252 cell"></div>
+        <div class="253 cell"></div>
+        <div class="254 cell wall"></div>
+        <!-- 15 -->
+        <div class="255 cell wall"></div>
+        <div class="256 cell"></div>
+        <div class="257 cell"></div>
+        <div class="258 cell"></div>
+        <div class="259 cell"></div>
+        <div class="260 cell"></div>
+        <div class="261 cell"></div>
+        <div class="262 cell"></div>
+        <div class="263 cell"></div>
+        <div class="264 cell"></div>
+        <div class="265 cell"></div>
+        <div class="266 cell"></div>
+        <div class="267 cell"></div>
+        <div class="268 cell"></div>
+        <div class="269 cell"></div>
+        <div class="270 cell"></div>
+        <div class="271 cell wall"></div>
+        <!-- 16 -->
+        <div class="272 cell wall"></div>
+        <div class="273 cell wall"></div>
+        <div class="274 cell wall"></div>
+        <div class="275 cell wall"></div>
+        <div class="276 cell wall"></div>
+        <div class="277 cell wall"></div>
+        <div class="278 cell wall"></div>
+        <div class="279 cell wall"></div>
+        <div class="280 cell wall"></div>
+        <div class="281 cell wall"></div>
+        <div class="282 cell wall"></div>
+        <div class="283 cell wall"></div>
+        <div class="284 cell wall"></div>
+        <div class="285 cell wall"></div>
+        <div class="286 cell wall"></div>
+        <div class="287 cell wall"></div>
+        <div class="288 cell wall"></div>
+      </div>
+    </div>
+
+    <script src="js/level1.js"></script>
+  </body>
+</html>
